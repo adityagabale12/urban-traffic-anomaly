@@ -1,0 +1,48 @@
+# ============================================================
+# Urban Traffic Anomaly Detection - Requirements
+# Python 3.9+ recommended
+# ============================================================
+
+# --- Core Computer Vision & Deep Learning ---
+ultralytics==8.3.107          # YOLOv8 object detection
+opencv-python==4.10.0.84      # Video processing and frame manipulation
+opencv-contrib-python==4.10.0.84  # Extra OpenCV modules
+
+# --- Object Tracking ---
+deep-sort-realtime==1.3.2     # DeepSORT multi-object tracker
+
+# --- Anomaly Detection & Machine Learning ---
+scikit-learn==1.5.2           # Isolation Forest, preprocessing, metrics
+scipy==1.14.1                 # Statistical functions for feature engineering
+numpy==1.26.4                 # Numerical computations
+
+# --- Data Handling ---
+pandas==2.2.3                 # DataFrame operations, CSV management
+pyarrow==17.0.0               # Fast parquet I/O (optional but fast)
+
+# --- Visualization & Dashboard ---
+streamlit==1.39.0             # Interactive web dashboard
+plotly==5.24.1                # Interactive graphs and charts
+matplotlib==3.9.2             # Static plot generation
+seaborn==0.13.2               # Statistical visualization
+
+# --- Utilities ---
+pyyaml==6.0.2                 # YAML config management
+tqdm==4.66.5                  # Progress bars for long jobs
+loguru==0.7.2                 # Production-grade logging
+python-dotenv==1.0.1          # Environment variable management
+click==8.1.7                  # CLI interface builder
+rich==13.8.1                  # Beautiful terminal output
+
+# --- Performance & Optimization ---
+torch>=2.0.0                  # PyTorch backend (install separately for CUDA)
+torchvision>=0.15.0           # Vision transforms
+filterpy==1.4.5               # Kalman filter (DeepSORT dependency)
+
+# --- Testing ---
+pytest==8.3.3                 # Unit testing framework
+pytest-cov==5.0.0             # Coverage reports
+
+# --- Deployment ---
+gunicorn==23.0.0              # WSGI server for production
+docker>=7.0.0                 # Docker SDK (optional)

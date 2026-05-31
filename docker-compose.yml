@@ -1,0 +1,47 @@
+# docker-compose.yml
+# ===================
+# Run the dashboard and pipeline as Docker services.
+#
+# Usage:
+#   docker-compose up dashboard       # Start the Streamlit dashboard
+#   docker-compose run pipeline \     # Process a video
+#     python main.py process --input /data/video.mp4
+
+version: "3.9"
+
+services:
+
+  # ── Streamlit Dashboard ─────────────────────────────────────────────────────
+  dashboard:
+    build: .
+    container_name: traffic_anomaly_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+    command: >
+      streamlit run src/visualization/dashboard.py
+      --server.port=8501
+      --server.address=0.0.0.0
+      --browser.gatherUsageStats=false
+    restart: unless-stopped
+
+  # ── Pipeline runner ─────────────────────────────────────────────────────────
+  pipeline:
+    build: .
+    container_name: traffic_anomaly_pipeline
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+    # Override at run time:
+    # docker-compose run pipeline python main.py process --input /app/data/raw/video.mp4
+    command: echo "Use: docker-compose run pipeline python main.py process --input /app/data/raw/video.mp4"

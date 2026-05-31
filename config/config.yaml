@@ -1,0 +1,114 @@
+# ============================================================
+# config/config.yaml — Central configuration for the pipeline
+# All hyperparameters, thresholds, and paths live here
+# ============================================================
+
+# --- Project metadata ---
+project:
+  name: "Urban Traffic Anomaly Detection"
+  version: "1.0.0"
+  description: "Dashcam-based real-time traffic anomaly detection"
+
+# --- Paths ---
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  models_pretrained: "models/pretrained"
+  models_custom: "models/custom"
+  outputs_videos: "outputs/videos"
+  outputs_csv: "outputs/csv"
+  outputs_reports: "outputs/reports"
+  outputs_plots: "outputs/plots"
+  logs: "logs"
+
+# --- YOLOv8 Detection Config ---
+detection:
+  model_path: "yolov8n.pt"          # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  confidence_threshold: 0.40        # Minimum detection confidence
+  iou_threshold: 0.50               # Non-Max Suppression IoU
+  image_size: 640                   # Input frame size (square)
+  device: "cpu"                     # "cpu", "cuda:0", or "mps" for Apple Silicon
+  classes_of_interest:              # COCO class IDs to track
+    - 2    # car
+    - 3    # motorcycle
+    - 5    # bus
+    - 7    # truck
+    - 0    # person (for crowd detection)
+  class_names:
+    0: "person"
+    2: "car"
+    3: "motorcycle"
+    5: "bus"
+    7: "truck"
+
+# --- DeepSORT Tracking Config ---
+tracking:
+  max_age: 30                       # Frames before track is deleted
+  min_hits: 3                       # Minimum detections to confirm track
+  iou_threshold: 0.3                # IOU for track-detection association
+  max_cosine_distance: 0.4          # Cosine distance for Re-ID
+  nn_budget: 100                    # Max size of appearance descriptors per class
+  embedder: "mobilenet"             # Feature embedder: mobilenet, torchreid, clip_ViT-B/32
+
+# --- Feature Engineering Config ---
+features:
+  fps: 25                           # Assumed video FPS (overridden if detectable)
+  pixels_per_meter: 8.0             # Calibration: pixels → meters (scene-dependent)
+  speed_window: 5                   # Frames window for speed smoothing
+  direction_window: 10              # Frames window for direction smoothing
+  min_track_length: 8               # Minimum frames for a track to be analyzed
+  lane_detection_enabled: true      # Enable lane line detection
+
+# --- Anomaly Detection Config ---
+anomaly:
+  # Isolation Forest hyperparameters
+  isolation_forest:
+    n_estimators: 200               # Number of trees
+    contamination: 0.05             # Expected fraction of anomalies
+    max_samples: "auto"
+    random_state: 42
+    max_features: 1.0
+
+  # Rule-based anomaly thresholds (as fallback and complementary)
+  thresholds:
+    wrong_way:
+      angle_deviation_deg: 150      # Angle diff from dominant flow to flag wrong-way
+      min_speed_kmh: 5              # Minimum speed to check direction
+    sudden_stop:
+      speed_drop_kmh: 20            # Speed drop within window to flag sudden stop
+      window_frames: 5              # Frames window for speed drop check
+    abnormal_speed:
+      max_speed_kmh: 120            # Above this → speeding anomaly
+      min_speed_kmh: 2              # Below this (but detected) → very slow
+    crowd_gathering:
+      density_threshold: 8          # Persons in a 100x100px box
+      box_size_px: 150              # Bounding box size for density check
+    lane_deviation:
+      lateral_shift_px: 60          # Lateral movement threshold in pixels
+
+# --- Video Processing Config ---
+video:
+  output_fps: 25
+  output_codec: "mp4v"
+  draw_tracks: true
+  draw_detections: true
+  draw_anomalies: true
+  draw_speed: true
+  draw_ids: true
+  annotation_font_scale: 0.55
+  track_history_len: 30             # Number of past positions to draw as trail
+
+# --- Dashboard Config ---
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  title: "Urban Traffic Anomaly Dashboard"
+  refresh_interval_sec: 2
+  max_plot_points: 500
+
+# --- Logging Config ---
+logging:
+  level: "INFO"                     # DEBUG, INFO, WARNING, ERROR
+  rotation: "10 MB"
+  retention: "7 days"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{line} | {message}"
