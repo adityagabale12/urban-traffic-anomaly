@@ -1,15 +1,4 @@
-"""
-scripts/run_demo.py
-====================
-End-to-end smoke test: generates synthetic video, runs the full pipeline
-on it (mocking YOLO + DeepSORT with synthetic tracks), and validates all outputs.
-
-This lets you verify the ENTIRE pipeline without GPU or real footage.
-
-Run:
-    cd urban_traffic_anomaly
-    python scripts/run_demo.py
-"""
+"""Exercise feature extraction and anomaly detection using synthetic tracks."""
 
 from __future__ import annotations
 
@@ -45,6 +34,7 @@ def make_track(track_id, cx, cy, frame_idx, class_name="car"):
 
 
 def run_smoke_test():
+    rng = random.Random(42)
     logger.info("=" * 55)
     logger.info("Urban Traffic Anomaly — End-to-End Smoke Test")
     logger.info("=" * 55)
@@ -69,7 +59,7 @@ def run_smoke_test():
             # Wrong-way car (moves LEFT: cx decreases)
             make_track(3, 900.0 - fi * 4.5, 300.0, fi, "car"),
             # Crowd person
-            make_track(4, 600.0 + random.uniform(-5, 5), 550.0, fi, "person"),
+            make_track(4, 600.0 + rng.uniform(-5, 5), 550.0, fi, "person"),
             # Speeding car
             make_track(5, 50.0 + fi * 14.0, 200.0, fi, "car"),
         ]

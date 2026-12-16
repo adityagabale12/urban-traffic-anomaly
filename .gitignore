@@ -3,3 +3,9 @@ logs/
 __pycache__/
 .ipynb_checkpoints/
 *.mp4
+
+.venv/
+.env
+.streamlit/secrets.toml
+.pytest_cache/
+models/custom/*.pkl

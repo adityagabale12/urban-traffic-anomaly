@@ -1,26 +1,33 @@
-# 🚦 Urban Traffic Anomaly Detection
+# Urban Traffic Anomaly Detection
 
-> **Production-grade dashcam footage analysis pipeline**  
-> YOLOv8 · DeepSORT · Isolation Forest · Streamlit · Plotly
+Find unusual movement in traffic footage and inspect the flagged frames. This Python project combines YOLOv8 detection and DeepSORT tracking with motion rules and an Isolation Forest.
 
----
+![Streamlit dashboard with 5 tracks, an event timeline and a breakdown of 45 flags](docs/preview.jpg)
 
-## 📋 Table of Contents
+## Try the dashboard without a GPU
 
-- [Overview](#overview)
-- [Detected Anomalies](#detected-anomalies)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [CLI Reference](#cli-reference)
-- [Dashboard](#dashboard)
-- [Configuration](#configuration)
-- [Pipeline Internals](#pipeline-internals)
-- [Optimization Guide](#optimization-guide)
-- [Deployment](#deployment)
-- [Testing](#testing)
+The [demo](scripts/run_demo.py) starts with synthetic tracks, so you can explore the event timeline without downloading a video or running the detector. Use Python 3.11 in a fresh environment.
 
----
+```bash
+git clone https://github.com/adityagabale12/urban-traffic-anomaly.git
+cd urban-traffic-anomaly
+python -m venv .venv
+source .venv/bin/activate
+# On Windows PowerShell use .\.venv\Scripts\Activate.ps1 for activation
+python -m pip install -r requirements-demo.txt
+python scripts/run_demo.py
+python -m streamlit run src/visualization/dashboard.py
+```
+
+Click **Load CSV Files** in the sidebar. Filter for **wrong_way_driving** and look for track 3. Its x-coordinate decreases while the other cars move right.
+
+### Reading the results
+
+In the example run, 5 tracks across 100 frames produced 500 observations. The dashboard shows 21 rule flags and 24 statistical flags. A single track can generate multiple flags. Counts can vary with library versions.
+
+The simulation illustrates a limitation too. Track 4 simulates a pedestrian with small position changes. The speed estimate can interpret this jitter as sudden stopping. For real footage, calibrate the camera scale and check flagged frames against labeled examples before reporting accuracy.
+
+[Full video setup](#quick-start) · [Detection rules](#detected-anomalies) · [Tests](#testing) · [Dashboard code](src/visualization/dashboard.py)
 
 ## Overview
 
@@ -129,11 +136,13 @@ urban_traffic_anomaly/
 
 ## Quick Start
 
+For video processing, use the full requirements below. If you already cloned the repository, skip the clone step.
+
 ### 1. Install
 
 ```bash
-git clone https://github.com/yourname/urban_traffic_anomaly.git
-cd urban_traffic_anomaly
+git clone https://github.com/adityagabale12/urban-traffic-anomaly.git
+cd urban-traffic-anomaly
 
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -270,19 +279,7 @@ where `speed > 3 km/h`. Used as baseline for wrong-way detection.
 
 ---
 
-## Optimization Guide
-
-### Speed improvements
-
-| Technique | Speedup | How |
-|-----------|---------|-----|
-| Use `yolov8n` | 2-4× | Smallest model; minimal accuracy loss |
-| `--skip 1` flag | 2× | Process every other frame |
-| GPU inference | 5-15× | Set `device: "cuda:0"` in config |
-| Batch detection | 1.5-3× | Use `YOLODetector.batch_detect()` |
-| Reduce `image_size` to 416 | 1.3× | Config: `image_size: 416` |
-
-### Accuracy improvements
+## Calibration
 
 - Use `yolov8l` or `yolov8x` for dense scenes
 - Lower `confidence_threshold` to 0.30 for distant objects
@@ -308,13 +305,7 @@ docker-compose run pipeline \
   python main.py process --input /app/data/raw/video.mp4
 ```
 
-### Cloud deployment options
-
-**AWS**: ECS Fargate (CPU) or EC2 with GPU for real-time  
-**GCP**: Cloud Run for dashboard; Vertex AI for batch inference  
-**Azure**: Container Instances for dashboard; AKS for scaled processing  
-
-### Production checklist
+### Configuration checklist
 
 - [ ] Set `device: "cuda:0"` in config for GPU server
 - [ ] Calibrate `pixels_per_meter` for your camera/mounting position
@@ -340,22 +331,3 @@ python -m pytest tests/ -v
 # Specific test class
 python -m pytest tests/test_pipeline.py::TestAnomalyDetector -v
 ```
-
-### Test coverage
-
-| Module | Tests | Status |
-|--------|-------|--------|
-| `Detection` dataclass | 4 | ✅ |
-| `Track` dataclass | 3 | ✅ |
-| `FeatureExtractor` | 4 | ✅ |
-| `AnomalyDetector` rules | 8 | ✅ |
-| `AnomalyDetector` IF | 1 | ✅ |
-| `AnomalyEvent` | 1 | ✅ |
-| `ConfigLoader` | 3 | ✅ |
-| **Total** | **23** | **100% pass** |
-
----
-
-## License
-
-MIT License. See `LICENSE` for details.
