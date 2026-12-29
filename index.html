@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-site>
+<head>
+<meta charset="utf-8">
+<title>Traffic Anomaly Lab: incident detection from a roadside camera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Analyse a traffic video from a fixed camera and find wrong-side driving, stopped vehicles, speeding and near misses. Runs in your browser. The video never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Traffic Anomaly Lab: incident detection from a roadside camera">
+<meta property="og:description" content="Analyse a traffic video from a fixed camera and find wrong-side driving, stopped vehicles, speeding and near misses. Runs in your browser. The video never leaves your device.">
+<meta property="og:url" content="https://adityagabale12.github.io/urban-traffic-anomaly/">
+<meta property="og:image" content="https://adityagabale12.github.io/urban-traffic-anomaly/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://adityagabale12.github.io/urban-traffic-anomaly/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M5 3v24h24' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M9 24 17 6M14 24 22 6M19 24 27 6' stroke='%23777' stroke-width='2'/%3E%3Cpath d='M9 8 26 22' stroke='%23D55E00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/stix.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#recordings">Traffic Anomaly Lab</a>
+  <nav aria-label="Main"><a href="#recordings" data-tab="recordings">Recordings</a><a href="#sites" data-tab="sites">Sites</a><a href="#methods" data-tab="methods">Methods and evaluation</a></nav>
+  <button class="btn solid" id="add">Analyse a video</button>
+</header>
+<main id="view" tabindex="-1"><p class="loading">Loading</p></main>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm,.3gp" hidden>
+<div id="drop" hidden><p>Release to analyse this recording</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
