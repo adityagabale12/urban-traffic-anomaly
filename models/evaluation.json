@@ -1,0 +1,368 @@
+{
+ "threshold": 0.95,
+ "seen": {
+  "windows": 105648,
+  "abnormal_share": 0.0123,
+  "judges": {
+   "rules": {
+    "ap": 0.4048,
+    "auc": 0.9035
+   },
+   "forest": {
+    "ap": 0.1503,
+    "auc": 0.8965
+   },
+   "sequence": {
+    "ap": 0.2881,
+    "auc": 0.6669
+   },
+   "classifier": {
+    "ap": 0.8591,
+    "auc": 0.9749
+   },
+   "fusion": {
+    "ap": 0.8464,
+    "auc": 0.9738
+   }
+  },
+  "events": {
+   "precision": 0.8909,
+   "recall": 0.7538,
+   "f1": 0.8167,
+   "named_right": 0.9694,
+   "false_alarms": 12,
+   "incidents": 130,
+   "false_per_quiet_minute": 0.12,
+   "quiet_minutes": 50,
+   "minutes": 100.0,
+   "per_type": {
+    "wrong_way": {
+     "found": 13,
+     "total": 15,
+     "named": 13
+    },
+    "stalled": {
+     "found": 12,
+     "total": 13,
+     "named": 12
+    },
+    "speeding": {
+     "found": 20,
+     "total": 22,
+     "named": 20
+    },
+    "hard_brake": {
+     "found": 36,
+     "total": 61,
+     "named": 34
+    },
+    "weaving": {
+     "found": 17,
+     "total": 19,
+     "named": 16
+    }
+   },
+   "false_types": {
+    "hard_brake": 3,
+    "wrong_way": 3,
+    "speeding": 3,
+    "stalled": 3
+   }
+  },
+  "version_one": {
+   "precision": 0.0345,
+   "recall": 0.5308,
+   "f1": 0.0648,
+   "named_right": 0.8261,
+   "false_alarms": 1932,
+   "incidents": 130,
+   "false_per_quiet_minute": 20.06,
+   "quiet_minutes": 50,
+   "minutes": 100.0,
+   "per_type": {
+    "wrong_way": {
+     "found": 0,
+     "total": 15,
+     "named": 0
+    },
+    "stalled": {
+     "found": 13,
+     "total": 13,
+     "named": 12
+    },
+    "speeding": {
+     "found": 8,
+     "total": 22,
+     "named": 8
+    },
+    "hard_brake": {
+     "found": 44,
+     "total": 61,
+     "named": 35
+    },
+    "weaving": {
+     "found": 4,
+     "total": 19,
+     "named": 2
+    }
+   },
+   "false_types": {
+    "stalled": 157,
+    "unusual": 1665,
+    "hard_brake": 86,
+    "speeding": 9,
+    "weaving": 15
+   }
+  },
+  "confusion": [
+   [
+    2,
+    213,
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    65,
+    0,
+    461,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    94,
+    0,
+    0
+   ],
+   [
+    19,
+    0,
+    0,
+    3,
+    170,
+    2
+   ],
+   [
+    26,
+    0,
+    0,
+    0,
+    6,
+    230
+   ]
+  ]
+ },
+ "unseen": {
+  "windows": 97795,
+  "abnormal_share": 0.0207,
+  "judges": {
+   "rules": {
+    "ap": 0.3927,
+    "auc": 0.9215
+   },
+   "forest": {
+    "ap": 0.1981,
+    "auc": 0.9223
+   },
+   "sequence": {
+    "ap": 0.2162,
+    "auc": 0.6335
+   },
+   "classifier": {
+    "ap": 0.8331,
+    "auc": 0.9917
+   },
+   "fusion": {
+    "ap": 0.8501,
+    "auc": 0.9925
+   }
+  },
+  "events": {
+   "precision": 0.8539,
+   "recall": 0.5984,
+   "f1": 0.7037,
+   "named_right": 0.9803,
+   "false_alarms": 26,
+   "incidents": 254,
+   "false_per_quiet_minute": 0.4,
+   "quiet_minutes": 50,
+   "minutes": 100.0,
+   "per_type": {
+    "wrong_way": {
+     "found": 18,
+     "total": 26,
+     "named": 18
+    },
+    "stalled": {
+     "found": 16,
+     "total": 16,
+     "named": 16
+    },
+    "speeding": {
+     "found": 13,
+     "total": 13,
+     "named": 13
+    },
+    "hard_brake": {
+     "found": 88,
+     "total": 180,
+     "named": 85
+    },
+    "weaving": {
+     "found": 17,
+     "total": 19,
+     "named": 17
+    }
+   },
+   "false_types": {
+    "stalled": 11,
+    "wrong_way": 4,
+    "speeding": 8,
+    "weaving": 2,
+    "unusual": 1
+   }
+  },
+  "version_one": {
+   "precision": 0.0607,
+   "recall": 0.6142,
+   "f1": 0.1104,
+   "named_right": 0.9038,
+   "false_alarms": 2415,
+   "incidents": 254,
+   "false_per_quiet_minute": 48.16,
+   "quiet_minutes": 50,
+   "minutes": 100.0,
+   "per_type": {
+    "wrong_way": {
+     "found": 0,
+     "total": 26,
+     "named": 0
+    },
+    "stalled": {
+     "found": 16,
+     "total": 16,
+     "named": 16
+    },
+    "speeding": {
+     "found": 3,
+     "total": 13,
+     "named": 3
+    },
+    "hard_brake": {
+     "found": 135,
+     "total": 180,
+     "named": 120
+    },
+    "weaving": {
+     "found": 2,
+     "total": 19,
+     "named": 2
+    }
+   },
+   "false_types": {
+    "unusual": 2209,
+    "stalled": 102,
+    "hard_brake": 86,
+    "weaving": 10,
+    "speeding": 8
+   }
+  },
+  "confusion": [
+   [
+    42,
+    244,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    828,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    45,
+    0,
+    0
+   ],
+   [
+    64,
+    0,
+    0,
+    3,
+    486,
+    8
+   ],
+   [
+    11,
+    0,
+    0,
+    0,
+    2,
+    286
+   ]
+  ]
+ },
+ "near_miss": {
+  "real": 22,
+  "caught": 15,
+  "false_alarms": 2,
+  "minutes": 90,
+  "false_quiet": 1,
+  "quiet_minutes": 30
+ },
+ "novelty": {
+  "wrong_way": {
+   "windows": 330,
+   "classifier_blind": 0.009,
+   "classifier": 0.869,
+   "forest": 0.145,
+   "sequence": 0.372,
+   "rules": 0.325
+  },
+  "stalled": {
+   "windows": 855,
+   "classifier_blind": 0.006,
+   "classifier": 0.778,
+   "forest": 0.034,
+   "sequence": 0.005,
+   "rules": 0.409
+  },
+  "speeding": {
+   "windows": 59,
+   "classifier_blind": 0.014,
+   "classifier": 0.841,
+   "forest": 0.095,
+   "sequence": 0.288,
+   "rules": 0.087
+  },
+  "hard_brake": {
+   "windows": 174,
+   "classifier_blind": 0.01,
+   "classifier": 0.427,
+   "forest": 0.098,
+   "sequence": 0.053,
+   "rules": 0.082
+  },
+  "weaving": {
+   "windows": 167,
+   "classifier_blind": 0.014,
+   "classifier": 0.705,
+   "forest": 0.034,
+   "sequence": 0.761,
+   "rules": 0.082
+  }
+ }
+}

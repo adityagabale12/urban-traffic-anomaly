@@ -1,0 +1,8 @@
+{
+ "cameras": 387,
+ "typical_error": 0.103,
+ "within_15": 0.672,
+ "within_25": 0.959,
+ "p90": 0.214,
+ "mean_ratio": 0.999
+}

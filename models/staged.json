@@ -1,0 +1,35 @@
+{
+ "summary": "20 incidents were staged in 2 real camera clips by replaying real vehicles backwards, braked to a stop or sped up. 16 were found. 2.8 minutes of untouched footage gave 1 false alarm.",
+ "per_kind": {
+  "wrong_way": {
+   "found": 6,
+   "named": 6,
+   "total": 6
+  },
+  "stalled": {
+   "found": 6,
+   "named": 3,
+   "total": 8
+  },
+  "speeding": {
+   "found": 4,
+   "named": 4,
+   "total": 6
+  },
+  "copy": {
+   "found": 4,
+   "named": 4,
+   "total": 4
+  }
+ },
+ "false_alarms": [
+  [
+   "CarsDrivingUnderBridge.mp4",
+   "hard_brake",
+   29.4,
+   1.0
+  ]
+ ],
+ "untouched_minutes": 2.78,
+ "other_alarms_in_staged": 11
+}
